@@ -1,0 +1,151 @@
+/* ===== EarnerApp — native mobile app feel (PWA layer) ===== */
+:root { --sat: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px); --nav-h: 62px; }
+
+html { -webkit-text-size-adjust: 100%; overscroll-behavior-y: none; }
+body {
+  font-family: 'Hind Siliguri', 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  overscroll-behavior-y: none;
+  padding-bottom: calc(var(--nav-h) + var(--sab) + 12px);
+  -webkit-font-smoothing: antialiased;
+}
+* { font-family: inherit; }
+input, textarea, select, [contenteditable] { -webkit-user-select: text; user-select: text; font-size: 16px; }
+img { -webkit-user-drag: none; }
+button, .menu-card, .nav-item, .btn-action { touch-action: manipulation; }
+
+/* Splash screen */
+#splash {
+  position: fixed; inset: 0; z-index: 99999; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: linear-gradient(160deg, #0a1030, #16245a); transition: opacity .45s ease, visibility .45s;
+}
+#splash.done { opacity: 0; visibility: hidden; }
+#splash img { width: 150px; height: 150px; filter: drop-shadow(0 10px 30px rgba(0,0,0,.5)); animation: splashPop .7s ease both; }
+#splash h1 { color: #fff; font-size: 24px; font-weight: 800; margin-top: 16px; letter-spacing: .3px; }
+#splash .bar { width: 120px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.2); margin-top: 24px; overflow: hidden; }
+#splash .bar::after { content: ''; display: block; width: 40%; height: 100%; background: #fff; border-radius: 4px; animation: splashLoad 1s infinite ease-in-out; }
+@keyframes splashPop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes splashLoad { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
+
+/* Header: status-bar safe area + frosted glass */
+.top-header {
+  padding: calc(10px + var(--sat)) 16px 10px;
+  background: color-mix(in srgb, var(--card-bg) 88%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(14px); backdrop-filter: saturate(180%) blur(14px);
+  box-shadow: 0 1px 0 var(--border-color);
+}
+.theme-toggle-btn, .notif-wrapper { transition: transform .15s; }
+.theme-toggle-btn:active, .notif-wrapper:active { transform: scale(.88); }
+
+/* Page transition */
+.tab-content.active { animation: tabIn .28s cubic-bezier(.2,.8,.2,1); }
+@keyframes tabIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* Bottom tab bar — floating native style */
+.bottom-nav {
+  height: calc(var(--nav-h) + var(--sab)); padding-bottom: var(--sab);
+  background: color-mix(in srgb, var(--card-bg) 92%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px);
+  border-top: 1px solid var(--border-color); box-shadow: 0 -6px 24px rgba(0,0,0,.06);
+}
+.nav-item { position: relative; transition: color .2s, transform .15s; font-weight: 600; }
+.nav-item:active { transform: scale(.9); }
+.nav-item i { font-size: 18px; transition: transform .25s cubic-bezier(.3,1.6,.5,1); }
+.nav-item.active i { transform: translateY(-2px) scale(1.12); }
+.nav-item.active:not(.plan-center-btn)::before {
+  content: ''; position: absolute; top: -7px; left: 50%; width: 22px; height: 3px; margin-left: -11px;
+  border-radius: 0 0 4px 4px; background: var(--primary-color);
+}
+.plan-center-btn { top: -14px; }
+.center-circle { width: 52px; height: 52px; background: linear-gradient(135deg, var(--primary-color), var(--accent-purple)); }
+.center-circle i { font-size: 20px; }
+.fab-support-container { bottom: calc(var(--nav-h) + var(--sab) + 16px); }
+
+/* Tactile press feedback + rounder, softer cards */
+.menu-card, .content-card, .metric-card, .bkash-card, .btn-action { transition: transform .15s, box-shadow .2s; }
+.menu-card:active, .btn-action:active { transform: scale(.96); }
+.content-card, .metric-card, .menu-card { border-radius: 18px; }
+.bkash-card { border-radius: 22px; }
+.btn-action { border-radius: 14px; }
+.sidebar-drawer { padding-top: calc(20px + var(--sat)); border-radius: 0 24px 24px 0; }
+.modal-content { border-radius: 24px; animation: sheetIn .3s cubic-bezier(.2,.9,.3,1); }
+@keyframes sheetIn { from { transform: translateY(30px) scale(.97); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Install banner */
+#install-banner {
+  position: fixed; left: 12px; right: 12px; bottom: calc(var(--nav-h) + var(--sab) + 12px); max-width: 456px; margin: 0 auto;
+  z-index: 1500; display: none; align-items: center; gap: 12px; padding: 12px; border-radius: 18px;
+  background: var(--card-bg); color: var(--text-main); border: 1px solid var(--border-color);
+  box-shadow: 0 12px 32px rgba(0,0,0,.2); animation: sheetIn .35s ease;
+}
+#install-banner.show { display: flex; }
+#install-banner img { width: 44px; height: 44px; border-radius: 12px; flex: none; }
+#install-banner .txt { flex: 1; min-width: 0; }
+#install-banner b { display: block; font-size: 13.5px; }
+#install-banner small { font-size: 11px; color: var(--text-muted); }
+#install-banner .go { background: var(--primary-color); color: #fff; border: 0; border-radius: 12px; padding: 9px 14px; font-weight: 700; font-size: 13px; }
+#install-banner .x { background: none; border: 0; color: var(--text-muted); font-size: 18px; padding: 4px 6px; }
+
+/* iOS "Add to Home Screen" guide */
+#ios-guide { position: fixed; inset: 0; z-index: 99990; background: rgba(0,0,0,.55); display: none; align-items: flex-end; justify-content: center; }
+#ios-guide.show { display: flex; }
+#ios-guide .sheet { width: 100%; max-width: 480px; background: var(--card-bg); color: var(--text-main); border-radius: 24px 24px 0 0; padding: 22px 20px calc(22px + var(--sab)); animation: sheetIn .3s ease; }
+#ios-guide h3 { font-size: 16px; margin-bottom: 12px; }
+#ios-guide ol { padding-left: 20px; font-size: 13.5px; line-height: 2; }
+#ios-guide button { width: 100%; margin-top: 14px; background: var(--primary-color); color: #fff; border: 0; border-radius: 14px; padding: 12px; font-weight: 700; }
+
+/* Offline toast */
+#net-toast { position: fixed; top: calc(var(--sat) + 8px); left: 50%; transform: translate(-50%, -150%); z-index: 99995; background: #ef4444; color: #fff; padding: 8px 16px; border-radius: 20px; font-size: 12px; font-weight: 700; transition: transform .3s; }
+#net-toast.show { transform: translate(-50%, 0); }
+
+/* Desktop: show the app inside a phone-width frame */
+@media (min-width: 560px) {
+  body { background: #0b1020; }
+  .app-viewport { box-shadow: 0 0 60px rgba(0,0,0,.5); }
+}
+@media (display-mode: standalone) { #install-banner, .install-only-browser { display: none !important; } }
+
+/* ===== Compact phone-sized scale (not desktop-sized) ===== */
+.app-viewport, .bottom-nav { max-width: 420px; }
+#install-banner { max-width: 396px; }
+html { font-size: 14px; }
+body { font-size: 13px; }
+.top-header { padding: calc(8px + var(--sat)) 12px 8px; }
+.header-logo-img { width: 30px; height: 30px; border: 0; border-radius: 0; object-fit: contain; }
+.app-logo { font-size: 16px; }
+.theme-toggle-btn, .notif-wrapper { width: 30px; height: 30px; font-size: 14px; }
+.notice-board { margin: 8px 10px; }
+.bkash-card { margin: 8px 10px; padding: 12px; border-radius: 18px; }
+.bkash-avatar { width: 46px; height: 46px; object-fit: contain; }
+.bkash-details h4 { font-size: 14px; }
+.quick-menu-grid { padding: 0 10px; gap: 8px; }
+.menu-card { padding: 9px 4px; border-radius: 14px; }
+.menu-card i { font-size: 16px; }
+.menu-card span { font-size: 10px; }
+.dashboard-grid { padding: 0 10px; gap: 8px; }
+.metric-card { padding: 10px; border-radius: 14px; }
+.metric-card h3 { font-size: 14px; }
+.content-card { margin-left: 10px; margin-right: 10px; padding: 12px; border-radius: 16px; }
+.page-title-card { margin: 8px 10px; padding: 12px; }
+.btn-action { padding: 11px; font-size: 13.5px; }
+.form-control { padding: 10px 12px; font-size: 14px; }
+.modal-content { max-width: 340px; padding: 16px; }
+.sidebar-drawer { width: 240px; left: -250px; }
+.nav-item { font-size: 10px; }
+.nav-item i { font-size: 17px; }
+.center-circle { width: 46px; height: 46px; }
+:root { --nav-h: 56px; }
+.fab-main-btn { width: 44px; height: 44px; }
+
+/* Desktop: render as a phone, centred, clipped to phone width */
+@media (min-width: 520px) {
+  html { background: #05081a; }
+  body { background: radial-gradient(circle at 50% 0, #16245a, #05081a 70%); }
+  .app-viewport { box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 20px 80px rgba(0,0,0,.6); }
+  .fab-support-container { right: calc(50% - 210px + 12px); }
+  .sidebar-drawer { left: calc(50% - 210px - 250px); }
+  .sidebar-drawer.open { left: calc(50% - 210px); }
+  .modal-overlay { max-width: 420px; margin: 0 auto; }
+}
+.sidebar-drawer { visibility: hidden; transition: left .25s ease, visibility 0s .25s; }
+.sidebar-drawer.open { visibility: visible; transition: left .25s ease; }

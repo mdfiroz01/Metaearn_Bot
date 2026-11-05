@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "EarnerApp - প্রিমিয়াম আর্নিং প্ল্যাটফর্ম",
+  "short_name": "EarnerApp",
+  "description": "সহজ দৈনিক টাস্ক সম্পন্ন করে ঘরে বসে আয় শুরু করুন।",
+  "lang": "bn",
+  "dir": "ltr",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#0a1030",
+  "theme_color": "#05b381",
+  "categories": ["finance", "productivity"],
+  "icons": [
+    { "src": "/icons/icon-96.png", "sizes": "96x96", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "দৈনিক টাস্ক", "url": "/#tasks", "icons": [{ "src": "/icons/icon-96.png", "sizes": "96x96" }] },
+    { "name": "ওয়ালেট", "url": "/#wallet", "icons": [{ "src": "/icons/icon-96.png", "sizes": "96x96" }] }
+  ]
+}
